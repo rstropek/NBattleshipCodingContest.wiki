@@ -1,1 +1,3 @@
-Welcome to the NBattleshipCodingContest wiki!
+# Battleship Coding Contest
+
+Welcome to the *Battleship Coding Contest* wiki.
