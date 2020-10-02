@@ -76,3 +76,5 @@ public class SmartRandomShots : PlayerBase
 ## Tips
 
 * Trying to find out the location of the ships by using reflection is useless. Games run in separate processes where the location of the ships is not known. You would have to access process of a separate process (or in some cases even Docker containers). Good luck with that ;-)
+
+* For each game, an instance of each player is created only once. Therefore, you can store state that spans the moves of one single game in instance members of the player class. It can happen that a player instance is used for multiple games. Use the `gameId` parameter of `GetShot` to distinguish games.
