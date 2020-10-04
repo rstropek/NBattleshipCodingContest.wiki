@@ -51,15 +51,15 @@ if (ix6 != ix7) { /* ... */ }
 
 ```cs
 var ix = new BoardIndex();          // A1
-ix = ix.Next();                     // Moves to B1
-ix++;                               // Moves to C1
+ix = ix.Next();                     // Moves to B1 (will wrap between rows)
+ix++;                               // Moves to C1 (will wrap between rows)
 ix = ix.NextColumn();               // Moves to D1
 ix = ix.NextRow();                  // Moves to D2
 
 ix = ix.PreviousRow();              // Moves to D1
 ix = ix.PreviousColumn();           // Moves to C1
-ix--;                               // Moves to B1
-ix = ix.Previous();                 // Moves to A1
+ix--;                               // Moves to B1 (will wrap between rows)
+ix = ix.Previous();                 // Moves to A1 (will wrap between rows)
 
 if (TryNext(Direction.Horizontal, out var next)) { /* ... */ }
 if (TryPrevious(Direction.Horizontal, out var prev)) { /* ... */ }
