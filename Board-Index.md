@@ -64,3 +64,20 @@ ix = ix.Previous();                 // Moves to A1 (will wrap between rows)
 if (TryNext(Direction.Horizontal, out var next)) { /* ... */ }
 if (TryPrevious(Direction.Horizontal, out var prev)) { /* ... */ }
 ```
+
+## `BoardIndexRange`
+
+[`BoardIndexRange`](https://github.com/rstropek/NBattleshipCodingContest/blob/master/NBattleshipCodingContest.Logic/BoardIndexRange.cs) is a helper class related to `BoardIndex`. With `BoardIndexRange`, you can store a range of cells on the board by specifying start index and end index. `BoardIndex` is typically used to represent the location of a ship on a [board](Board-Types).
+
+`BoardIndex` implements `IEnumerable<BoardIndex>`. Therefore you can enumerate the board index values between start and end of the range.
+
+```cs
+var shipRange = new BoardIndexRange(new BoardIndex("A1"), new BoardIndex("C1"));
+Console.WriteLine(shipRange.Length); // Will print 3
+
+// The next loop will print the board index of the cells A1, B1, and C1.
+foreach(var ix in shipRange)
+{
+    Console.WriteLine(ix);
+}
+```
