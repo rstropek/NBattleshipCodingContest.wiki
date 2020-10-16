@@ -111,7 +111,7 @@ The system creates a new instance of the player for each shot. Therefore, we nee
 
 Players do not run in parallel. Therefore, it is not necessary to synchronize access to the dictionary with locking.
 
-Here is an example for a player with state. It stores the last shot in a static dictionary. Note that this code is for demonstration purposes only. In practice, you could use the `LastShot` property (see above) instead of manually storing the last shot per game.
+Here is an example for a player with state. It stores the last shot in a static dictionary instead of using the built-in `LastShot` property (see above).
 
 ```cs
 /// <summary>
