@@ -73,13 +73,45 @@ public class SmartRandomShots : PlayerBase
 }
 ```
 
+## Last Shot
+
+The `PlayerBase` class offers a property `LastShot` which contains the last shot of the player. The following example demonstrates how to use it by implementing a player that shoots sequentially one square after another:
+
+```cs
+/// <summary>
+/// Implements a battleship player that shoots at one cell after the other
+/// </summary>
+public class SequentialWithLastShot : PlayerBase
+{
+    /// <inheritdoc />
+    public override async Task GetShot(Guid gameId, string __, IReadOnlyBoard board, Shoot shoot)
+    {
+        BoardIndex ix;
+        if (LastShot == null)
+        {
+            // Player did not shoot before
+            ix = new BoardIndex();
+        }
+        else
+        {
+            // Player did shoot before. Take location of last shot and increment it by one.
+            ix = (BoardIndex)LastShot;
+            ix++;
+        }
+
+        // Shoot at current square
+        await shoot(ix);
+    }
+}
+```
+
 ## Players With State
 
 The system creates a new instance of the player for each shot. Therefore, we need to store state in a static dictionary and access the appropriate state using the game's ID.
 
 Players do not run in parallel. Therefore, it is not necessary to synchronize access to the dictionary with locking.
 
-Here is an example for a player with state:
+Here is an example for a player with state. It stores the last shot in a static dictionary. Note that this code is for demonstration purposes only. In practice, you could use the `LastShot` property (see above) instead of manually storing the last shot per game.
 
 ```cs
 /// <summary>
