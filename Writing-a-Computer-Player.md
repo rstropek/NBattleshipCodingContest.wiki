@@ -36,7 +36,6 @@ public class RandomShots : PlayerBase
 | Parameter  | Description                                                                                                                                                             |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `gameId`   | Unique identifier of the current game. Use it to identify all the shots that belong to a single game. Simple players will probably ignore this parameter.               |
-| `opponent` | Identifier of the opponent. Use this if you want to adjust your strategy based on the opponent. Simple players will probably ignore this parameter.                     |
 | `board`    | Current board content (see also [`IReadOnlyBoard`](https://github.com/rstropek/NBattleshipCodingContest/blob/master/NBattleshipCodingContest.Logic/IReadOnlyBoard.cs)). |
 | `shoot`    | Callback with which the method has to do the shooting. Pass it the location where you want to shoot. The result it the shot's result (*water* or *hit*).                |
 
@@ -57,7 +56,7 @@ using System.Threading.Tasks;
 public class SmartRandomShots : PlayerBase
 {
     /// <inheritdoc />
-    public override async Task GetShot(Guid _, string __, IReadOnlyBoard board, Shoot shoot)
+    public override async Task GetShot(Guid _, IReadOnlyBoard board, Shoot shoot)
     {
         var rand = new Random();
         while (true)
@@ -84,7 +83,7 @@ The `PlayerBase` class offers a property `LastShot` which contains the last shot
 public class SequentialWithLastShot : PlayerBase
 {
     /// <inheritdoc />
-    public override async Task GetShot(Guid gameId, string __, IReadOnlyBoard board, Shoot shoot)
+    public override async Task GetShot(Guid gameId, IReadOnlyBoard board, Shoot shoot)
     {
         BoardIndex ix;
         if (LastShot == null)
@@ -125,7 +124,7 @@ public class SequentialWithState : PlayerBase
     private static readonly Dictionary<Guid, BoardIndex> indexes = new Dictionary<Guid, BoardIndex>();
 
     /// <inheritdoc />
-    public override async Task GetShot(Guid gameId, string __, IReadOnlyBoard board, Shoot shoot)
+    public override async Task GetShot(Guid gameId, IReadOnlyBoard board, Shoot shoot)
     {
         if (!indexes.TryGetValue(gameId, out BoardIndex ix))
         {
